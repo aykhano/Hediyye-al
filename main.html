@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiftSet - Mükəmməl Hədiyyə Setləri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #6b8cbc;
+            --accent: #ff7e5f;
+            --light: #f5f7fa;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #3498db;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(74, 111, 165, 0.8), rgba(107, 140, 188, 0.8)), url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Onboarding Section */
+        .onboarding {
+            background-color: white;
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .onboarding h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+        }
+        
+        .question h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .option {
+            padding: 0.5rem 1rem;
+            background-color: var(--light);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover, .option.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .budget-slider {
+            width: 100%;
+            margin: 1rem 0;
+        }
+        
+        .budget-value {
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Gift Sets Section */
+        .gift-sets {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .sets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .set-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .set-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .set-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .set-content {
+            padding: 1.5rem;
+        }
+        
+        .set-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .set-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .set-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .set-price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .set-creator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .creator-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        /* Checkout Section */
+        .checkout {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 3rem auto;
+            display: none;
+        }
+        
+        .checkout.active {
+            display: block;
+        }
+        
+        .checkout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checkout-items {
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkout-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .delivery-options {
+            margin-bottom: 1.5rem;
+        }
+        
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .payment-method {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover, .payment-method.active {
+            border-color: var(--primary);
+            background-color: rgba(74, 111, 165, 0.1);
+        }
+        
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .sets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-gift"></i>
+                <span>GiftSet</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Ana Səhifə</a></li>
+                    <li><a href="#">Setlər</a></li>
+                    <li><a href="#">Təşkilatçılar</a></li>
+                    <li><a href="#">Mağazalar</a></li>
+                    <li><a href="#">Haqqımızda</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-outline">Daxil Ol</button>
+                <button class="btn btn-primary">Qeydiyyat</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sevdiyiniz İnsanlara Mükəmməl Hədiyyə Setləri Tapın</h1>
+            <p>Hədiyyə seçməkdə çətinlik çəkirsən? Biz sənin üçün ən yaxşı hədiyyə setlərini seçib təqdim edirik!</p>
+            <button class="btn btn-primary" style="font-size: 1.1rem; padding: 0.8rem 2rem;">Hədiyyə Axtar</button>
+        </div>
+    </section>
+
+    <!-- Onboarding Section -->
+    <section class="onboarding">
+        <h2>Hədiyyə Axtarışına Başlayaq</h2>
+        <div class="question">
+            <h3>Kimin üçün hədiyyə axtarırsınız?</h3>
+            <div class="options">
+                <div class="option active">Həyat yoldaşım</div>
+                <div class="option">Sevgilim</div>
+                <div class="option">Ailə üzvü</div>
+                <div class="option">Dostum</div>
+                <div class="option">Uşaq</div>
+                <div class="option">Həmkarlarım</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>Hədiyyə alacağınız şəxsin yaşı?</h3>
+            <div class="options">
+                <div class="option">0-12</div>
+                <div class="option">13-17</div>
+                <div class="option">18-25</div>
+                <div class="option">26-35</div>
+                <div class="option">36-50</div>
+                <div class="option">50+</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>Hədiyyə büdcəniz nə qədərdir?</h3>
+            <input type="range" min="10" max="500" value="100" class="budget-slider">
+            <div class="budget-value">100 AZN</div>
+        </div>
+        
+        <div class="question">
+            <h3>Hansı maraq sahələri üzrə hədiyyə axtarırsınız?</h3>
+            <div class="options">
+                <div class="option">Texnologiya</div>
+                <div class="option">Geyim & Aksesuarlar</div>
+                <div class="option">Kitab & Ofis</div>
+                <div class="option">Gözəllik & Sağlamlıq</div>
+                <div class="option">Ev & Dekor</div>
+                <div class="option">İdman</div>
+                <div class="option">Oyun & Əyləncə</div>
+                <div class="option">Səyahət</div>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;" onclick="showGiftSets()">Hədiyyə Setlərini Gör</button>
+    </section>
+
+    <!-- Gift Sets Section -->
+    <section class="gift-sets" id="gift-sets" style="display: none;">
+        <h2 class="section-title">Sizin Üçün Seçilmiş Hədiyyə Setləri</h2>
+        <div class="sets-grid">
+            <!-- Set 1 -->
+            <div class="set-card">
+                <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1543083477-4f785aeaf048?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="set-content">
+                    <h3 class="set-title">Romantik Axşam Seti</h3>
+                    <p class="set-description">Sevgilinizlə xüsusi bir axşam üçün mükəmməl set. Şam, şərab və çiçəklər daxildir.</p>
+                    <div class="set-details">
+                        <span>3 məhsul</span>
+                        <span>Bakı, Nizami</span>
+                    </div>
+                    <div class="set-creator">
+                        <div class="creator-avatar">AƏ</div>
+                        <span>Ayşə Əliyeva</span>
+                    </div>
+                    <div class="set-price">85 AZN</div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addToCart('Romantik Axşam Seti', 85)">Səbətə Əlavə Et</button>
+                </div>
+            </div>
+            
+            <!-- Set 2 -->
+            <div class="set-card">
+                <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="set-content">
+                    <h3 class="set-title">Gözəllik Seti</h3>
+                    <p class="set-description">Qadınlar üçün lüks gözəllik məhsulları. Dəri qulluğu, parfüm və makiyaj daxildir.</p>
+                    <div class="set-details">
+                        <span>5 məhsul</span>
+                        <span>Bakı, Xırdalan</span>
+                    </div>
+                    <div class="set-creator">
+                        <div class="creator-avatar">NG</div>
+                        <span>Nərminə Quliyeva</span>
+                    </div>
+                    <div class="set-price">120 AZN</div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addToCart('Gözəllik Seti', 120)">Səbətə Əlavə Et</button>
+                </div>
+            </div>
+            
+            <!-- Set 3 -->
+            <div class="set-card">
+                <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="set-content">
+                    <h3 class="set-title">Gamer Seti</h3>
+                    <p class="set-description">Oyun həvəskarları üçün mükəmməl set. Qulaqlıq, siçan və oyun aksesuarları daxildir.</p>
+                    <div class="set-details">
+                        <span>4 məhsul</span>
+                        <span>Bakı, Yasamal</span>
+                    </div>
+                    <div class="set-creator">
+                        <div class="creator-avatar">RQ</div>
+                        <span>Rəşad Qasımov</span>
+                    </div>
+                    <div class="set-price">150 AZN</div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addToCart('Gamer Seti', 150)">Səbətə Əlavə Et</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="checkout" id="checkout">
+        <div class="checkout-header">
+            <h2>Sifarişi Tamamla</h2>
+            <button class="btn btn-outline" onclick="closeCheckout()">Bağla</button>
+        </div>
+        
+        <div class="checkout-items">
+            <div class="checkout-item">
+                <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1543083477-4f785aeaf048?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="item-details">
+                    <h3>Romantik Axşam Seti</h3>
+                    <p>3 məhsul | Bakı, Nizami</p>
+                    <div class="set-price">85 AZN</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="delivery-options">
+            <h3>Çatdırılma Seçimi</h3>
+            <div class="delivery-option">
+                <input type="radio" id="pickup" name="delivery" checked>
+                <label for="pickup">Mağazadan götür (Pulsuz)</label>
+            </div>
+            <div class="delivery-option">
+                <input type="radio" id="delivery" name="delivery">
+                <label for="delivery">Çatdırılma (+5 AZN)</label>
+            </div>
+        </div>
+        
+        <div class="payment-methods">
+            <div class="payment-method active">
+                <div class="payment-icon"><i class="far fa-credit-card"></i></div>
+                <div>Kartla Ödəniş</div>
+            </div>
+            <div class="payment-method">
+                <div class="payment-icon"><i class="fab fa-apple"></i></div>
+                <div>Apple Pay</div>
+            </div>
+            <div class="payment-method">
+                <div class="payment-icon"><i class="fab fa-google"></i></div>
+                <div>Google Pay</div>
+            </div>
+        </div>
+        
+        <div class="checkout-total">
+            <span>Ümumi Məbləğ:</span>
+            <span>85 AZN</span>
+        </div>
+        
+        <button class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">Ödəniş Et</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>GiftSet</h3>
+                <p>Hədiyyə seçməyi asanlaşdıran platforma. İstifadəçilər üçün mükəmməl hədiyyə setləri, təşkilatçılar üçün gəlir mənbəyi.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Keçidlər</h3>
+                <ul>
+                    <li><a href="#">Ana Səhifə</a></li>
+                    <li><a href="#">Setlər</a></li>
+                    <li><a href="#">Təşkilatçılar</a></li>
+                    <li><a href="#">Mağazalar</a></li>
+                    <li><a href="#">Haqqımızda</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Əlaqə</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Bakı, Azərbaycan</li>
+                    <li><i class="fas fa-phone"></i> +994 12 345 67 89</li>
+                    <li><i class="fas fa-envelope"></i> info@giftset.az</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Bizi İzləyin</h3>
+                <div style="display: flex; gap: 1rem; font-size: 1.5rem;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2023 GiftSet. Bütün hüquqlar qorunur.
+        </div>
+    </footer>
+
+    <script>
+        // Budget slider functionality
+        const budgetSlider = document.querySelector('.budget-slider');
+        const budgetValue = document.querySelector('.budget-value');
+        
+        budgetSlider.addEventListener('input', function() {
+            budgetValue.textContent = this.value + ' AZN';
+        });
+        
+        // Option selection functionality
+        const options = document.querySelectorAll('.option');
+        options.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options in the same question
+                const parentOptions = this.parentElement.querySelectorAll('.option');
+                parentOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+            });
+        });
+        
+        // Show gift sets function
+        function showGiftSets() {
+            document.querySelector('.onboarding').style.display = 'none';
+            document.getElementById('gift-sets').style.display = 'block';
+        }
+        
+        // Add to cart function
+        function addToCart(setName, price) {
+            document.getElementById('checkout').classList.add('active');
+            
+            // In a real application, you would update the cart items and total
+            // For this demo, we're just showing the checkout section
+        }
+        
+        // Close checkout function
+        function closeCheckout() {
+            document.getElementById('checkout').classList.remove('active');
+        }
+        
+        // Payment method selection
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', function() {
+                paymentMethods.forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
